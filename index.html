@@ -7,6 +7,10 @@
 <meta name="claude:search" content="A homepage redesign concept for a workplace wellbeing company aimed at large organisations, styled to its brand guidelines: light Poppins type, a cream hero with a rising yellow sun, breath-paced motion, a festival-style wellness day agenda, a sideways-scrolling wellbeing calendar, a guided breathing pause, an FAQ and a four-step enquire-for-a-quote form. Switch on edit mode to change any text in place; edits are saved.">
 <meta name="description" content="Workplace wellbeing experiences for organisations: interactive workshops, wellbeing and inspirational talks and festival-style wellness days, online or on-site.">
 <meta name="theme-color" content="#148f77">
+<!-- A concept preview: keep it out of search results so it does not compete with 4wellness.co.uk. Remove this line if this becomes the live site. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&display=swap" rel="stylesheet">
@@ -636,6 +640,7 @@ section[id]{scroll-margin-top:96px}
 .ed-hint{font-size:.8rem;text-align:center}
 .ed-panel{display:flex;flex-direction:column;align-items:stretch;gap:12px}
 .ed-ui [hidden]{display:none}
+.ed-ui[hidden]{display:none}
 .ed-panel textarea{width:min(560px,86vw);height:170px;padding:10px 12px;border:0;border-radius:12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#333;background:#fff;resize:vertical}
 .ed-ui :focus-visible{outline:3px solid #eed500;outline-offset:2px}
 .editing [data-e]{outline:1.5px dashed rgba(0,107,90,.55);outline-offset:4px;border-radius:4px;cursor:text}
@@ -1530,6 +1535,7 @@ section[id]{scroll-margin-top:96px}
 </footer>
 
 <!-- Edit toolbar (concept tool, not part of the site design) -->
+<!-- To remove this toolbar from the site, add the word hidden here: <div class="ed-ui" data-ed hidden> -->
 <div class="ed-ui" data-ed>
   <p class="ed-hint" data-ed-hint hidden>Click any text to change it. Select words and press ⌘ or Ctrl + I for the coloured italic. Shift + Enter adds a line break. Changes save as you go.</p>
   <div class="ed-panel ed-copy" data-ed-copybox hidden>
