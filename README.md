@@ -2,7 +2,7 @@
 
 A homepage redesign concept for [4wellness](https://www.4wellness.co.uk), built to the 4wellness Brand Guidelines v1.3 and aimed at HR, people and wellbeing teams in large organisations.
 
-It is a plain static website, `index.html` plus the `assets` folder, with no build step and no dependencies.
+It is a plain static website, `index.html` plus the `assets` folder, with no build step and no dependencies. Keyword research and the SEO work are in [SEO.md](SEO.md).
 
 ## Put it on GitHub
 
@@ -37,8 +37,8 @@ Press **Edit text** in the toolbar at the bottom of the page, click any text and
 
 ## Before this becomes the live site
 
-- **Search engines:** the page tells search engines not to index it, so the concept does not compete with 4wellness.co.uk. Delete the `<meta name="robots" ...>` line in `index.html` when it becomes the real site.
-- **Edit toolbar:** to remove it, add `hidden` to `<div class="ed-ui" data-ed>` in `index.html`.
+- **Search engines:** the `*.vercel.app` addresses are kept out of Google by a "noindex" header in `vercel.json`. Once you connect www.4wellness.co.uk in Vercel, that domain can be indexed with no changes. See the launch checklist in [SEO.md](SEO.md), especially the part about keeping the old site's pages.
+- **Edit toolbar:** it hides itself on 4wellness.co.uk. To remove it everywhere, add `hidden` to `<div class="ed-ui" data-ed>` in `index.html`.
 - **The quote form has no backend.** It shows a summary and opens a ready-written email to info@4wellness.co.uk. Connect it to a form service or CRM.
 - **Content to confirm:** presenter tier names, the calendar ideas and dates, and the example wellness-day agenda.
 - **Photos:** speaker portraits stand in for event photos in the wellness-day section.
@@ -52,6 +52,15 @@ Press **Edit text** in the toolbar at the bottom of the page, click any text and
 ```bash
 python3 build.py
 ```
+
+## Files
+
+- `index.html`: the page, with its styles and scripts
+- `assets/`: images, icons, the share image (`og-image.jpg`) and the Poppins font files (`assets/fonts`, SIL Open Font Licence)
+- `robots.txt` and `sitemap.xml`: for search engines
+- `vercel.json`: hosting settings (noindex on vercel.app addresses, caching)
+- `.vercelignore`: keeps the files below off the website
+- `README.md`, `SEO.md`, `build.py` and `4wellness-demo.html`: project files, not deployed
 
 ## What's on the page
 
