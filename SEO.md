@@ -1,6 +1,6 @@
 # SEO and keyword research
 
-Keyword research and on-page SEO for the 4wellness homepage, December 2026.
+Keyword research and on-page SEO for the 4wellness website, December 2026.
 
 **How the research was done:** I searched the UK results for each service 4wellness sells on 22 December 2026, and noted who ranks and how crowded each search is. I didn't use a keyword-volume tool, so the priorities below are based on buyer intent and competition, not on measured search volumes. Before you invest in new pages, check volumes in Google Keyword Planner (free with a Google Ads account). Once the site is live, use Search Console.
 
@@ -43,6 +43,18 @@ UK buyers write "wellbeing" as one word and use "wellness" mostly for "wellness 
 - **Speed:** the Poppins font is now served from the site instead of Google Fonts. The three fonts used at the top of the page are preloaded, and fonts and images are cached. This also means visitors' browsers no longer contact Google, which suits UK privacy rules.
 - **Edit toolbar:** hidden automatically on 4wellness.co.uk, so it never appears on the live site.
 
+### The other pages
+
+- **One address per page.** The old site built its speaker and article pages in the browser from one address each (`/speakers/profile/?speaker=…`, `/blog/post/?slug=…`), so search engines saw little on them. Each speaker and article now has its own address and a complete page that loads without JavaScript, for example `/speakers/philippa-forrester/`.
+- **Titles and descriptions** for every page, written around the keyword map: for example "Wellbeing Speakers and Musicians for Workplace Events" for `/speakers/` and "Global Corporate Wellbeing for International Teams" for `/go-global/`.
+- **Structured data:** `ProfilePage` and `Person` for each speaker, `Blog` and `BlogPosting` for the blog and the article, a list of speakers on `/speakers/`, and breadcrumbs on every page.
+- **Breadcrumbs** at the top of every page, and the current page marked in the menu.
+- **Redirects:** the old addresses send visitors and search engines to the new pages with a permanent redirect, so existing rankings carry over.
+- **sitemap.xml** lists all ten pages. `build_pages.py` writes it.
+- **Not found page:** `404.html`, kept out of search results.
+
+Lighthouse (mobile) on the new pages: performance 97–99, accessibility 96, best practices 100, SEO 100. Accessibility is 96 for the same brand-colour reason as the homepage.
+
 ### Lighthouse scores (mobile)
 
 | | Before | After |
@@ -59,7 +71,7 @@ Accessibility stays at 96 because white text on the brand teal (#148F77) has a c
 
 ## Before the site goes live on 4wellness.co.uk
 
-1. **Don't lose your existing pages.** The current site has pages this homepage links to, which may already rank: speaker profiles (`/speakers/profile/?speaker=…`), `/speakers/`, `/speakers/coming-soon/`, `/blog/`, blog posts (`/blog/post/?slug=…`) and `/go-global/`. If the domain moves to Vercel with only this homepage, those addresses will show "not found" and their rankings will be lost. Rebuild them on the new site, or set up permanent (301) redirects in `vercel.json` for every old address. Crawl the current site first to get the full list.
+1. **Your existing pages are kept.** Every page the current site has (`/speakers/`, the four speaker profiles, `/speakers/coming-soon/`, `/blog/`, the first article and `/go-global/`) is rebuilt on the new site. The old profile and article addresses (`/speakers/profile/?speaker=…` and `/blog/post/?slug=…`) redirect permanently to the new ones, set in `vercel.json`. Before switching the domain, crawl the current site once more in case pages have been added since 23 December 2026.
 2. **Set up Google Search Console** for the domain, submit `https://www.4wellness.co.uk/sitemap.xml`, and request indexing of the homepage.
 3. **Create a Google Business Profile** for the Paul Street office. That's how you appear in map results for searches like "wellbeing workshops London".
 4. **Confirm the service area** (London, UK-wide, international online?). Then say it in the copy and add it to the structured data as `areaServed`.
@@ -67,17 +79,16 @@ Accessibility stays at 96 because white text on the brand teal (#148F77) has a c
 6. **Connect the quote form** to a form service or CRM.
 7. **Add analytics with cookie consent** if you want measurement. The footer currently says "no tracking cookies".
 8. **Remove the "Prototype website" label** from the footer.
-9. **Check the site address.** If the live address isn't `https://www.4wellness.co.uk/`, find and replace it in `index.html`, `robots.txt`, `sitemap.xml` and this file.
+9. **Check the site address.** If the live address isn't `https://www.4wellness.co.uk/`, find and replace it in `index.html`, `build_pages.py` (`SITE`), `robots.txt` and this file, then run `python3 build_pages.py`.
 
 ## Content to create next, in priority order
 
-1. **A wellness days page** (`/wellness-days/`) with example agendas, photos from real events, and an FAQ. This targets the biggest opening.
+1. **A wellness days page** (`/wellness-days/`, made the same way as the other pages in `build_pages.py`) with example agendas, photos from real events, and an FAQ. This targets the biggest opening.
 2. **A 2027 workplace wellbeing calendar page** (`/wellbeing-calendar-2027/`). Publish it in January, check every date with the organisers, and update it each year.
 3. **Seasonal idea posts**, published 6–8 weeks before each date: Time to Talk Day (early February), Stress Awareness Month (April), Mental Health Awareness Week (May) and World Mental Health Day (10 October).
 4. **A workshops page** (`/workshops/`) covering topics, group size (25–30), and online and on-site delivery.
 5. **A music and wellbeing at work page**, built around the live-music angle no rival owns.
 6. **A cost guide**: "How much does a workplace wellbeing workshop cost?" It can explain the price factors without publishing prices.
-7. **Speaker profile pages** on the new site, each with its own title, description and `Person` structured data.
 
 Each new page needs its own title, description, H1, canonical address and a line in `sitemap.xml`.
 

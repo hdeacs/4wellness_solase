@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Philippa Forrester",
+    "slug": "philippa-forrester",
+    "kind": "speaker",
+    "role": "Ecologist, BBC presenter, author and coach.",
+    "themes": "Nature · resilience · storytelling",
+    "image": "assets/philippa-forrester.webp",
+    "image_alt": "Philippa Forrester outdoors",
+    "description": "Philippa Forrester is an ecologist, BBC presenter, author and coach. Her 4wellness profile connects nature, resilience and storytelling in a warm, human way.",
+    "published": true
+  },
+  {
+    "name": "Emilija Karaliute",
+    "slug": "emilija-karaliute",
+    "kind": "musician",
+    "role": "Award-winning kanklės performer and musician.",
+    "themes": "Music · calm · reflection",
+    "image": "assets/emilija-karaliute.webp",
+    "image_alt": "Emilija Karaliute with a kanklės",
+    "description": "Emilija Karaliute is an award-winning kanklės performer and musician. Her 4wellness profile brings together music, calm and reflection.",
+    "published": true
+  },
+  {
+    "name": "Maria-Alexandra Păceană",
+    "slug": "maria-alexandra-paceana",
+    "kind": "musician",
+    "role": "Classical guitarist, composer and performer.",
+    "themes": "Creativity · mindfulness · expression",
+    "image": "assets/maria-paceana.webp",
+    "image_alt": "Maria-Alexandra Păceană playing classical guitar",
+    "description": "Maria-Alexandra Păceană is a classical guitarist, composer and performer. Her 4wellness profile explores creativity, mindfulness and expression.",
+    "published": true
+  },
+  {
+    "name": "Robyn Red",
+    "slug": "robyn-red",
+    "kind": "musician",
+    "role": "Country-pop artist and independent performer.",
+    "themes": "Confidence · identity · self-belief",
+    "image": "assets/robyn-red.webp",
+    "image_alt": "Robyn Red wearing a red hat",
+    "description": "Robyn Red is a country-pop artist and independent performer. Her 4wellness profile focuses on confidence, identity and self-belief.",
+    "published": true
+  }
+]
