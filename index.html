@@ -453,20 +453,28 @@ section[id]{scroll-margin-top:96px}
    ========================================================= */
 .pause{position:relative;overflow:hidden;isolation:isolate;background:var(--white);text-align:center}
 .pause-inner{max-width:920px;margin-inline:auto}
-.breath{position:relative;width:250px;height:250px;margin:0 auto 22px}
+.breath{--bs:250px;--out:.62;position:relative;width:var(--bs);height:var(--bs);margin:22px auto 40px}
+/* A faint ring marks the full breathe-in size while the exercise runs */
+.breath::before{content:"";position:absolute;inset:-24px;border-radius:50%;border:1.5px solid rgba(20,143,119,.3);opacity:0;transform:scale(.96);transition:opacity 1.2s var(--ease-out),transform 1.2s var(--ease-out);pointer-events:none}
+.breath.is-running::before{opacity:1;transform:none}
 .breath-rings,.breath-bursts{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
 .breath-rings{z-index:-2}
 .breath-rings span{position:absolute;left:0;top:0;width:min(170vw,1800px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1.5px solid rgba(20,143,119,.2);opacity:0;scale:.12;animation:ripple 16s var(--ease-out) infinite;animation-delay:calc(var(--i) * -3.2s)}
-.breath-burst{position:absolute;left:0;top:0;width:250px;height:250px;margin:-125px 0 0 -125px;border-radius:50%;border:2px solid rgba(20,143,119,.45);animation:burst 6s var(--ease-out) forwards}
+.breath-burst{position:absolute;left:0;top:0;width:var(--bs);height:var(--bs);margin:calc(var(--bs) / -2) 0 0 calc(var(--bs) / -2);border-radius:50%;border:2px solid rgba(20,143,119,.45);animation:burst 6s var(--ease-out) forwards}
 @keyframes burst{from{transform:scale(.8);opacity:.9}to{transform:scale(3.4);opacity:0}}
 .breath-orb{position:absolute;inset:0;z-index:-1;border-radius:50%;background:radial-gradient(circle at 38% 32%,color-mix(in oklab,var(--yellow),white 50%) 0%,var(--yellow) 46%,color-mix(in oklab,var(--yellow),var(--gold) 70%) 100%);box-shadow:0 0 0 18px rgba(238,213,0,.16),0 40px 80px -30px rgba(231,176,0,.6);transform:scale(.72);animation:idle 10s var(--ease-breath) infinite}
 @keyframes idle{0%,100%{transform:scale(.7)}40%{transform:scale(.78)}}
 .breath.is-running .breath-orb{animation:none}
 .breath.is-in .breath-orb{transform:scale(1);transition:transform 4s var(--ease-breath)}
-.breath.is-out .breath-orb{transform:scale(.62);transition:transform 6s var(--ease-breath)}
+.breath.is-out .breath-orb{transform:scale(var(--out));transition:transform 6s var(--ease-breath)}
 .breath-btn{position:absolute;inset:44px;border-radius:50%;display:grid;place-items:center;padding:18px;color:var(--charcoal);font-weight:500;font-size:.95rem;line-height:1.35}
 .breath-btn:focus-visible{outline:3px solid var(--deep);outline-offset:8px;border-radius:50%}
 .breath-status{min-height:1.8em;margin-bottom:46px;color:var(--deep);font-weight:500}
+@media (min-width:821px){
+  .breath{--bs:clamp(320px,30vw,420px);--out:.5;margin-block:30px 54px}
+  .breath-btn{inset:22%;font-size:1.12rem}
+  .breath-status{font-size:1.08rem}
+}
 .ripple-intro{max-width:720px;margin:0 auto 44px;font-size:clamp(1.06rem,1.45vw,1.24rem)}
 .ripple-line{font-weight:300;font-size:clamp(2.2rem,4.6vw,4.3rem);line-height:1.1;letter-spacing:-.03em;word-spacing:.03em;color:var(--deep)}
 .ripple-line em{font-style:italic;font-weight:400;color:var(--teal)}
